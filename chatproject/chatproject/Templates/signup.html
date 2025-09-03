@@ -1,0 +1,68 @@
+<!-- frontend -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>SIGNUP</title>
+</head>
+<!-- BUILD FORMS TO GET FIELDS OF USERS -->
+<body>
+    <form id="signupform">
+        <input type="text" id="username" placeholder="Enter Your Username" required>
+        <input type="email" id="email" placeholder="Enter Your Email" required>
+        <input type="password" id="password" placeholder="Enter Your Password" required>
+        <input type="password" id="confirm_password" placeholder="Enter Confirm Password" required>
+        <button type="submit">Sign Up</button>
+    </form>
+    <!-- script tag run the javascript -->
+     <!-- eventlistner tells that user has click button submit async awaits for full data and dont hit api
+     e.prevent khtm krta h page ko refresh to make site fast -->
+     <!-- constant make value stable and make sure to send new data in Database -->
+    <!-- validation add to make sure password equal to confirm password -->
+     <!-- async function TELLS US USER HAS CLICK THE SIGNUP PAGE -->
+    <!-- stringify converts data into json -->
+    <script>
+        document.getElementById('signupform').addEventListener('submit', async function(e){
+            e.preventDefault();
+
+            const username=document.getElementById('username').value;
+            const email=document.getElementById('email').value;
+            const password=document.getElementById('password').value;
+            const confirm_password=document.getElementById('confirm_password').value;
+
+            if( password !=confirm_password){
+                alert("Password Don't Match");
+                return;
+            }
+            try{
+                const response =await fetch('http://127.0.0.1:8000/signup/',{
+                method:"POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body : JSON.stringify({
+                    "username" : username ,
+                    "email" : email ,
+                    "password" : password
+                })
+            })
+            const data = response.json();
+            if (response.ok){
+                alert("SUCCESSFULLY SIGNUP REDIRECTING TO LOGIN...")
+                window.open('http://127.0.0.1:5500/templates/login.html')
+            }
+            return({
+                "Message" : "Data Is Saved Succesfully"
+            });
+            }catch(error){
+                return({"Error" : "there is error in code", error});
+
+            }
+            
+
+        })
+    </script>
+</body>
+</html>
